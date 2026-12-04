@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Второй мозг для продакта за 3 шага — 4Kath</title>
-<meta name="description" content="Свой ИИ-помощник в Claude Code: знает тебя и команду, пишет задачи и работает с Jira, Figma и GitHub. Собирается за 3 шага.">
+<title>Твой второй мозг за 3 минуты — 4Kath</title>
+<meta name="description" content="Помощник в Claude Code, который знает тебя, твои задачи и стандарты и работает в Trello, Figma и GitHub. Собирается за 3 минуты.">
 <link rel="canonical" href="https://4kath.com/brain/">
 <link rel="alternate" hreflang="ru" href="https://4kath.com/brain/?lang=ru">
 <link rel="alternate" hreflang="en" href="https://4kath.com/brain/?lang=en">
@@ -13,8 +13,8 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="4Kath">
 <meta property="og:url" content="https://4kath.com/brain/">
-<meta property="og:title" content="Второй мозг для продакта за 3 шага — 4Kath">
-<meta property="og:description" content="Свой ИИ-помощник в Claude Code за 3 шага.">
+<meta property="og:title" content="Твой второй мозг за 3 минуты — 4Kath">
+<meta property="og:description" content="Помощник в Claude Code, который знает тебя, твои задачи и стандарты. Собирается за 3 минуты.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/evolventa-regular.woff" as="font" type="font/woff" crossorigin>
@@ -275,7 +275,10 @@ footer a:hover{color:#fff}
   <section id="steps"><div class="wrap">
     <div class="sec-head"><span class="eyebrow" data-t="stepsEy"></span><h2 data-t="stepsH"></h2></div>
     <div id="stepList"></div>
-    <div class="note"><b data-t="tipH"></b><p data-h="tip"></p></div>
+    <div class="stack" style="margin-top:24px">
+      <div class="note"><b data-t="connH"></b><p data-t="conn"></p></div>
+      <div class="note"><b data-t="tipH"></b><p data-h="tip"></p></div>
+    </div>
   </div></section>
 
   <section id="idea"><div class="wrap stack">
@@ -295,79 +298,88 @@ footer a:hover{color:#fff}
 </div></footer>
 
 <script>
-const URL_PH = "https://producthub.lat/aifirst/";
+const REPO = "https://github.com/ekhorolskaia-jpg/second-brain";
+const NPX = "npx github:ekhorolskaia-jpg/second-brain";
+const INSTALL_CC = "curl -fsSL https://claude.ai/install.sh | bash";
+const link = (h,t) => `<a href="${h}" target="_blank" rel="noopener">${t}</a>`;
 const T = {
 ru:{
-  title:"Второй мозг для продакта за 3 шага — 4Kath",
+  title:"Твой второй мозг за 3 минуты — 4Kath",
   barNote:"Бесплатная инструкция",
-  heroPill:"ИИ в продуктовой команде",
-  h1:"Второй мозг для продакта за <em>3 шага</em>",
-  heroLead:"ИИ-помощник в Claude Code, который знает тебя и твою команду, пишет задачи и сам работает в Jira, Figma и GitHub.",
+  heroPill:"ИИ-помощник в Claude Code",
+  h1:"Твой второй мозг за <em>3 минуты</em>",
+  heroLead:"Твой помощник в Claude Code, который знает тебя, твои задачи, твои стандарты и сам работает в Trello, Figma и GitHub.",
   whatEy:"Что внутри", whatH:"Из чего состоит второй мозг",
   cards:[
-    ["Контекст","Кто ты, твоя команда и как вы пишете задачи и описания продукта."],
-    ["Команды и скиллы","Быстрые команды для частых дел: /initiative, /refine, /story."],
-    ["Подключения","Читает и пишет в Jira, Confluence, Figma и GitHub."]
+    ["Контекст","Кто ты, твои задачи и стандарты. Всё лежит в обычных файлах в твоей папке, ничего не теряется между чатами."],
+    ["Команды и скиллы","Просишь своими словами: «что висит?», «запиши это», «закрой сессию», «найди, что мы решили». Помощник сам выбирает нужный скилл."],
+    ["Подключения","Работает с Trello, Figma и GitHub: читает задачи и макеты, пишет в них сам."]
   ],
-  stepsEy:"Инструкция", stepsH:"Собираем за 3 шага", or:"или",
+  stepsEy:"Инструкция", stepsH:"Собираем за 3 шага",
   steps:[
-    {h:"Создай пустую папку", body:"Создай пустую папку и открой в ней <strong>Claude Code</strong>. Здесь будет жить твой второй мозг."},
-    {h:"Установи систему", body:"Зайди на <a href=\""+URL_PH+"\" target=\"_blank\" rel=\"noopener\">producthub.lat/aifirst</a> и скопируй промпт для агента. Или выполни команду в терминале:", code:"npx ai-first-os"},
-    {h:"Ответь на вопросы", body:"Скажи агенту: <strong>«Ответь на вопросы из инструкции по установке»</strong>. Готово!"}
+    {h:"Создай папку и открой Claude Code", body:"Создай пустую папку на рабочем столе, например <strong>brain</strong>, и открой в ней <strong>Claude Code</strong>. Здесь будет жить твой второй мозг. Если Claude Code ещё не установлен, выполни в терминале:", code:INSTALL_CC, label:"Terminal · Mac и Linux"},
+    {h:"Установи систему", body:"Скопируй этот промпт и отправь его в Claude Code. Система скачается с "+link(REPO,"моего GitHub")+", а установка пойдёт на русском:", code:"Выполни `"+NPX+"`, потом прочитай и выполни инструкцию по пути, который выведет команда. Отвечай мне на русском.", label:"Промпт для Claude Code"},
+    {h:"Ответь на 4 вопроса", body:"Помощник спросит язык, как тебя зовут, чем ты занимаешься и как ты пишешь. Отвечай коротко, одной строкой. <strong>Готово!</strong> Твой второй мозг знает тебя."}
   ],
   done:"Готово", copy:"Скопировать", copied:"Скопировано",
+  connH:"Подключи Trello, Figma и GitHub",
+  conn:"Включи их в настройках Claude, в разделе «Коннекторы». Claude Code увидит их, если ты вошла в него через свой аккаунт Claude.",
   tipH:"Совет",
-  tip:"Поставь <a href=\"https://obsidian.md\" target=\"_blank\" rel=\"noopener\">Obsidian</a>, чтобы удобно смотреть заметки. После установки выбери «Открыть папку как хранилище» и укажи папку со вторым мозгом.",
+  tip:"Поставь "+link("https://obsidian.md","Obsidian")+", чтобы удобно смотреть заметки. После установки выбери «Открыть папку как хранилище» и укажи папку со вторым мозгом.",
   quote:"Сейчас лучшее время, чтобы стать продактом. У нас под рукой целый оркестр инструментов и бесконечные возможности воплощать свои идеи.",
-  credit:"Инструкция с AI Product Sessions, PedidosYa × Product Hub. Оригинал: <a href=\""+URL_PH+"\" target=\"_blank\" rel=\"noopener\">producthub.lat/aifirst</a>"
+  credit:"Русская версия: "+link(REPO,"github.com/ekhorolskaia-jpg/second-brain")+". Основа — "+link("https://github.com/pedroromeroluna/ai-first-os","AI First OS")+" Педро Ромеро Луны (лицензия MIT), с которой я познакомилась на AI Product Sessions, PedidosYa × Product Hub."
 },
 es:{
-  title:"Tu segundo cerebro de producto en 3 pasos — 4Kath",
+  title:"Tu segundo cerebro en 3 minutos — 4Kath",
   barNote:"Guía gratuita",
-  heroPill:"IA en equipos de producto",
-  h1:"Tu segundo cerebro de producto en <em>3 pasos</em>",
-  heroLead:"Un asistente de IA en Claude Code que te conoce a vos y a tu equipo, escribe historias de usuario y trabaja solo en Jira, Figma y GitHub.",
+  heroPill:"Asistente de IA en Claude Code",
+  h1:"Tu segundo cerebro en <em>3 minutos</em>",
+  heroLead:"Tu asistente en Claude Code que te conoce a vos, tus tareas y tus estándares, y trabaja solo en Trello, Figma y GitHub.",
   whatEy:"Qué incluye", whatH:"De qué está hecho el segundo cerebro",
   cards:[
-    ["Contexto","Quién sos, tu equipo y cómo escriben PRDs e historias."],
-    ["Comandos y skills","Atajos para las tareas de siempre: /initiative, /refine, /story."],
-    ["Conexiones","Lee y escribe en Jira, Confluence, Figma y GitHub."]
+    ["Contexto","Quién sos, tus tareas y tus estándares. Todo vive en archivos simples en tu carpeta: nada se pierde entre chats."],
+    ["Comandos y skills","Pedís con tus palabras: «¿qué está pendiente?», «anotá esto», «cerrá la sesión», «buscá qué decidimos». El asistente elige el skill correcto."],
+    ["Conexiones","Trabaja con Trello, Figma y GitHub: lee tareas y diseños, y escribe en ellos solo."]
   ],
-  stepsEy:"Guía", stepsH:"Armalo en 3 pasos", or:"o",
+  stepsEy:"Guía", stepsH:"Armalo en 3 pasos",
   steps:[
-    {h:"Creá una carpeta vacía", body:"Creá una carpeta vacía y abrí <strong>Claude Code</strong> ahí. En ese lugar va a vivir tu segundo cerebro."},
-    {h:"Instalá el sistema", body:"Entrá a <a href=\""+URL_PH+"\" target=\"_blank\" rel=\"noopener\">producthub.lat/aifirst</a> y copiá el prompt para tu agente. O ejecutá este comando en la terminal:", code:"npx ai-first-os"},
-    {h:"Respondé las preguntas", body:"Decile a tu agente: <strong>«Respondé las preguntas de la guía de instalación»</strong>. ¡Listo!"}
+    {h:"Creá una carpeta y abrí Claude Code", body:"Creá una carpeta vacía en el escritorio, por ejemplo <strong>brain</strong>, y abrí <strong>Claude Code</strong> ahí. En ese lugar va a vivir tu segundo cerebro. Si todavía no tenés Claude Code, ejecutá en la terminal:", code:INSTALL_CC, label:"Terminal · Mac y Linux"},
+    {h:"Instalá el sistema", body:"Copiá este prompt y mandalo a Claude Code. El sistema se descarga desde "+link(REPO,"mi GitHub")+" y la instalación va en español:", code:"Ejecutá `"+NPX+"`, después leé y seguí la guía en la ruta que imprima el comando. Respondeme en español.", label:"Prompt para Claude Code"},
+    {h:"Respondé 4 preguntas", body:"El asistente te pregunta el idioma, tu nombre, a qué te dedicás y cómo escribís. Respondé corto, en una línea. <strong>¡Listo!</strong> Tu segundo cerebro ya te conoce."}
   ],
   done:"Listo", copy:"Copiar", copied:"Copiado",
+  connH:"Conectá Trello, Figma y GitHub",
+  conn:"Activalos en la configuración de Claude, en «Conectores». Claude Code los ve si entraste con tu cuenta de Claude.",
   tipH:"Tip",
-  tip:"Instalá <a href=\"https://obsidian.md\" target=\"_blank\" rel=\"noopener\">Obsidian</a> para ver tus notas cómodamente. Después elegí «Abrir carpeta como bóveda» y seleccioná la carpeta del segundo cerebro.",
+  tip:"Instalá "+link("https://obsidian.md","Obsidian")+" para ver tus notas cómodamente. Después elegí «Abrir carpeta como bóveda» y seleccioná la carpeta del segundo cerebro.",
   quote:"Hoy es el mejor momento para ser product manager. Tenemos a mano toda una orquesta de herramientas y posibilidades infinitas para hacer realidad nuestras ideas.",
-  credit:"Guía de AI Product Sessions, PedidosYa × Product Hub. Original: <a href=\""+URL_PH+"\" target=\"_blank\" rel=\"noopener\">producthub.lat/aifirst</a>"
+  credit:"Versión en tres idiomas: "+link(REPO,"github.com/ekhorolskaia-jpg/second-brain")+". Basada en "+link("https://github.com/pedroromeroluna/ai-first-os","AI First OS")+" de Pedro Romero Luna (licencia MIT), que conocí en AI Product Sessions, PedidosYa × Product Hub."
 },
 en:{
-  title:"Your AI second brain for product in 3 steps — 4Kath",
+  title:"Your second brain in 3 minutes — 4Kath",
   barNote:"Free guide",
-  heroPill:"AI in product teams",
-  h1:"Your product second brain in <em>3 steps</em>",
-  heroLead:"An AI assistant in Claude Code that knows you and your team, writes user stories and works in Jira, Figma and GitHub on its own.",
+  heroPill:"AI assistant in Claude Code",
+  h1:"Your second brain in <em>3 minutes</em>",
+  heroLead:"Your assistant in Claude Code that knows you, your tasks and your standards, and works in Trello, Figma and GitHub on its own.",
   whatEy:"What's inside", whatH:"What the second brain is made of",
   cards:[
-    ["Context","Who you are, your team and how you write PRDs and stories."],
-    ["Commands and skills","Shortcuts for everyday tasks: /initiative, /refine, /story."],
-    ["Connections","Reads and writes in Jira, Confluence, Figma and GitHub."]
+    ["Context","Who you are, your tasks and your standards. It all lives in plain files in your folder, so nothing gets lost between chats."],
+    ["Commands and skills","Ask in your own words: “what's pending?”, “note this down”, “close the session”, “find what we decided”. The assistant picks the right skill."],
+    ["Connections","Works with Trello, Figma and GitHub: reads tasks and designs, and writes in them on its own."]
   ],
-  stepsEy:"Guide", stepsH:"Set it up in 3 steps", or:"or",
+  stepsEy:"Guide", stepsH:"Set it up in 3 steps",
   steps:[
-    {h:"Create an empty folder", body:"Create an empty folder and open <strong>Claude Code</strong> in it. This is where your second brain will live."},
-    {h:"Install the system", body:"Go to <a href=\""+URL_PH+"\" target=\"_blank\" rel=\"noopener\">producthub.lat/aifirst</a> and copy the prompt for your agent. Or run this command in the terminal:", code:"npx ai-first-os"},
-    {h:"Answer the questions", body:"Tell your agent: <strong>“Answer the questions from the setup guide”</strong>. Done!"}
+    {h:"Create a folder and open Claude Code", body:"Create an empty folder on your desktop, for example <strong>brain</strong>, and open <strong>Claude Code</strong> in it. This is where your second brain will live. If you don't have Claude Code yet, run this in the terminal:", code:INSTALL_CC, label:"Terminal · Mac and Linux"},
+    {h:"Install the system", body:"Copy this prompt and send it to Claude Code. The system downloads from "+link(REPO,"my GitHub")+" and the setup runs in English:", code:"Run `"+NPX+"`, then read and follow the exact path it prints. Answer me in English.", label:"Prompt for Claude Code"},
+    {h:"Answer 4 questions", body:"The assistant asks your language, your name, what you do and how you write. Keep each answer to one line. <strong>Done!</strong> Your second brain knows you."}
   ],
   done:"Done", copy:"Copy", copied:"Copied",
+  connH:"Connect Trello, Figma and GitHub",
+  conn:"Turn them on in Claude's settings, under “Connectors”. Claude Code sees them if you signed in with your Claude account.",
   tipH:"Tip",
-  tip:"Install <a href=\"https://obsidian.md\" target=\"_blank\" rel=\"noopener\">Obsidian</a> to browse your notes. Then choose “Open folder as vault” and pick your second brain folder.",
+  tip:"Install "+link("https://obsidian.md","Obsidian")+" to browse your notes. Then choose “Open folder as vault” and pick your second brain folder.",
   quote:"This is the best time to become a product manager. We have a whole orchestra of tools at hand and endless ways to bring our ideas to life.",
-  credit:"Guide from AI Product Sessions, PedidosYa × Product Hub. Original: <a href=\""+URL_PH+"\" target=\"_blank\" rel=\"noopener\">producthub.lat/aifirst</a>"
+  credit:"Three-language edition: "+link(REPO,"github.com/ekhorolskaia-jpg/second-brain")+". Based on "+link("https://github.com/pedroromeroluna/ai-first-os","AI First OS")+" by Pedro Romero Luna (MIT license), which I discovered at AI Product Sessions, PedidosYa × Product Hub."
 }
 };
 const $ = s => document.querySelector(s);
@@ -390,7 +402,7 @@ function render(){
   $("#stepList").innerHTML = L.steps.map((s,i) => {
     const id = "s"+(i+1);
     let h = `<article class="step"><div class="num">0${i+1}</div><div class="body"><h3>${esc(s.h)}</h3><p>${s.body}</p>`;
-    if (s.code) h += `<div class="code"><div class="head"><span>Terminal</span><button type="button" class="copy">${L.copy}</button></div><pre>${esc(s.code)}</pre></div>`;
+    if (s.code) h += `<div class="code"><div class="head"><span>${esc(s.label||"")}</span><button type="button" class="copy">${L.copy}</button></div><pre>${esc(s.code)}</pre></div>`;
     h += `<button type="button" class="done" data-step="${id}" aria-pressed="${doneSet.has(id)}"><i></i>${esc(L.done)}</button></div></article>`;
     return h;
   }).join("");
