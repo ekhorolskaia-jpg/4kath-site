@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JLMWF58VR6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JLMWF58VR6');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Карты поддержки · @ux_kath</title>
+<meta name="description" content="Вытяни карту, когда тяжело. Одна карта раз в 3 часа. RU · EN · ES">
+<meta property="og:title" content="Карты поддержки · @ux_kath">
+<meta property="og:description" content="Вытяни карту, когда тяжело. Одна карта раз в 3 часа.">
+<meta property="og:image" content="https://4kath.com/cards/assets/og.jpg">
+<meta property="og:url" content="https://4kath.com/cards/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Evolventa;src:url(/fonts/evolventa-regular.woff) format("woff");font-weight:400 500;font-display:swap}
+@font-face{font-family:Evolventa;src:url(/fonts/evolventa-bold.woff) format("woff");font-weight:600 800;font-display:swap}
+:root{--ink:#141828;--blue:#2E5AE9;--glass:rgba(255,255,255,.82);--cw:min(68vw,300px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:Evolventa,system-ui,sans-serif;color:var(--ink);background:#efe9dd url(assets/bg.webp) center top/cover no-repeat;min-height:100dvh;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 20px 0;max-width:1200px;width:100%;margin:0 auto}
+.brand{font-weight:800;font-size:15px;color:var(--ink);text-decoration:none}
+.langs{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.6);box-shadow:0 2px 10px rgba(20,24,40,.08);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.langs button{font:700 14px Evolventa,sans-serif;color:var(--ink);border:0;background:none;padding:8px 12px;border-radius:999px;cursor:pointer}
+.langs button[aria-pressed=true]{background:#fff;box-shadow:0 2px 8px rgba(20,24,40,.12)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px 20px 32px;max-width:1200px;width:100%;margin:0 auto}
+.col{display:flex;flex-direction:column;align-items:center;gap:16px;position:relative}
+.hint{display:inline-flex;align-items:center;gap:10px;padding:10px 18px 10px 14px;border-radius:999px;background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(20,24,40,.12);text-align:center;line-height:1.35}
+.hint svg{width:22px;height:22px;flex:none}
+.hint.tap{position:absolute;right:-8%;top:58%;z-index:3;animation:nudge 2.4s ease-in-out infinite}
+.hint.wait{font-size:14px;border-radius:20px}
+@keyframes nudge{0%,100%{transform:translate(0,0)}50%{transform:translate(-6px,-4px)}}
+.deck{position:relative;width:var(--dw);aspect-ratio:3/4;border:0;padding:0;background:none;cursor:pointer;transform:rotate(-8deg);transition:width .5s ease,opacity .4s,transform .2s}
+.deck:not(:disabled):hover{transform:rotate(-8deg) translateY(-4px)}
+.deck:not(:disabled):active{transform:rotate(-8deg) scale(.97)}
+.deck .layer{position:absolute;inset:0;border-radius:6.6%/5%;background:#fff;border:1px solid rgba(20,24,40,.25);transform:translate(calc(var(--i)*2.2px),calc(var(--i)*3.2px))}
+.deck .top{position:absolute;inset:0;border-radius:6.6%/5%;background:url(assets/back.webp) center/100% 100% no-repeat;box-shadow:0 1px 0 rgba(255,255,255,.5) inset}
+.deck::after{content:"";position:absolute;left:10%;right:0;bottom:-12%;height:16%;border-radius:50%;background:rgba(20,24,40,.35);filter:blur(12px);z-index:-1}
+.deck.off{opacity:.55;cursor:default}
+.slot{width:var(--cw);aspect-ratio:3/4;perspective:1400px}
+.card{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.card .face,.card .backside{position:absolute;inset:0;border-radius:6.6%/5%;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 24px 50px rgba(10,16,48,.35)}
+.card .face{background:#fff center/100% 100% no-repeat;border:1.5px solid #141414}
+.card .face p{position:absolute;left:15%;right:7%;top:4.5%;font:700 clamp(20px,6.2vw,26px)/1.15 Caveat,cursive;color:var(--ink);text-shadow:0 0 6px #fff,0 0 2px #fff}
+.card .backside{background:url(assets/back.webp) center/100% 100% no-repeat;transform:rotateY(180deg)}
+.card.show{animation:draw .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes draw{0%{transform:translate(-30%,-60%) rotate(-8deg) rotateY(180deg) scale(.7);opacity:0}35%{opacity:1}100%{transform:none}}
+.is-drawn main{justify-content:flex-start}
+:root{--dw:min(62vw,280px)}
+.is-drawn{--dw:min(34vw,150px)}
+@media (min-width:760px){
+  header{padding:32px 40px 0}
+  main{flex-direction:row;gap:64px;padding:32px 40px 48px}
+  :root{--dw:300px;--cw:320px}
+  .is-drawn{--dw:300px}
+  .is-drawn main{justify-content:center}
+  .slot.idle{display:block}
+  .card .face p{font-size:28px}
+}
+@media (min-width:1200px){:root{--dw:340px;--cw:360px}.is-drawn{--dw:340px}main{gap:120px}.card .face p{font-size:31px}}
+.slot.idle{display:none}
+.slot.idle .card{border:2px dashed rgba(20,24,40,.3);border-radius:6.6%/5%;display:flex;align-items:center;justify-content:center;color:rgba(20,24,40,.6);font-weight:600;font-size:14px;text-align:center;padding:20px}
+@media (prefers-reduced-motion:reduce){.card.show,.hint.tap{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <span class="brand">@ux_kath</span>
+  <div class="langs" id="langs" role="group" aria-label="Language">
+    <button data-l="ru" aria-pressed="false">RU</button><button data-l="en" aria-pressed="false">EN</button><button data-l="es" aria-pressed="false">ES</button>
+  </div>
+</header>
+<main>
+  <div class="col">
+    <div class="hint" id="hint"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10.75 8.25C8.68 7.5 6.41 9.43 7.18 11.7l.23.66a179 179 0 0 0 13.07 29.08c1.25 2.2 4.59 1.59 5.03-.86l1.84-10.15c.17-.97.99-1.77 2.06-1.92l10.49-1.48c2.41-.33 3.34-3.61 1.01-4.95A178 178 0 0 0 11.43 8.49z" fill="#2E5AE9"/></svg><span id="hintText"></span></div>
+    <button class="deck" id="deck"></button>
+  </div>
+  <div class="slot idle" id="slot"><div class="card" id="card"></div></div>
+</main>
+<script>
+{
+const T={
+  ru:{hint:"Нажми на колоду",empty:"Здесь появится твоя карта",wait:"Следующая карта через",back:"Возвращайся в",h:"ч",m:"мин",deck:"Колода карт, нажми, чтобы вытянуть карту",of:"карта",sign:"для тебя",
+    cards:["Сделай самый маленький следующий шаг.", "Что ты уже знаешь, но пока не признаёшь?", "Выпей воды и опусти плечи.", "Посмотри на это так, будто видишь впервые.", "Будет ли это важно через год?", "Замедлись вдвое.", "Напиши человеку, которому доверяешь.", "Что сегодня получилось, пусть совсем немного?", "Сделай черновик, а не идеал.", "Чего ты боишься на самом деле?", "Вернись к самому началу. Зачем ты это делаешь?", "Что изменится, если сегодня отдохнуть?", "Выйди на улицу на десять минут.", "Раздели задачу на три маленьких.", "Скажи это вслух.", "Оставь паузу. Ответ придёт.", "Что тебя сейчас поддерживает?", "Достаточно хорошо значит хорошо.", "Не всё нужно решать сегодня.", "Опиши, что чувствуешь, одним словом."]},
+  en:{hint:"Tap the deck",empty:"Your card will appear here",wait:"Next card in",back:"Come back at",h:"h",m:"min",deck:"Deck of cards, tap to draw a card",of:"card",sign:"for you",
+    cards:["Take the smallest next step.", "What do you already know but haven't admitted yet?", "Drink some water. Drop your shoulders.", "Look at it as if for the first time.", "Will this matter a year from now?", "Slow down by half.", "Message someone you trust.", "What went right today, even a little?", "Make a draft, not a masterpiece.", "What are you really afraid of?", "Go back to the start. Why are you doing this?", "What changes if you rest today?", "Step outside for ten minutes.", "Split the task into three small ones.", "Say it out loud.", "Leave a pause. The answer will come.", "What is holding you up right now?", "Good enough is good.", "Not everything needs solving today.", "Name what you feel in one word."]},
+  es:{hint:"Toca la baraja",empty:"Aquí aparecerá tu carta",wait:"Próxima carta en",back:"Vuelve a las",h:"h",m:"min",deck:"Baraja de cartas, toca para sacar una carta",of:"carta",sign:"para ti",
+    cards:["Da el paso más pequeño.", "¿Qué ya sabes pero aún no admites?", "Bebe agua. Relaja los hombros.", "Míralo como si fuera la primera vez.", "¿Importará esto dentro de un año?", "Ve a la mitad de velocidad.", "Escríbele a alguien de confianza.", "¿Qué salió bien hoy, aunque sea poco?", "Haz un borrador, no una obra maestra.", "¿A qué le tienes miedo de verdad?", "Vuelve al principio. ¿Para qué lo haces?", "¿Qué cambia si hoy descansas?", "Sal a caminar diez minutos.", "Divide la tarea en tres pequeñas.", "Dilo en voz alta.", "Deja una pausa. La respuesta llegará.", "¿Qué te sostiene ahora mismo?", "Lo suficientemente bueno ya es bueno.", "No todo hay que resolverlo hoy.", "Nombra lo que sientes con una palabra."]}
+};
+const $=id=>document.getElementById(id);
+$('deck').innerHTML=Array.from({length:7},(_,i)=>`<span class="layer" style="--i:${7-i}"></span>`).join('')+'<span class="top"></span>';
+const NIMG=15,IMG=i=>`assets/cards/${String(i%NIMG+1).padStart(2,'0')}.webp`;
+let lang='ru',cur=-1,last=0,timer=null;
+const KEY='support-cards-v1',GAP=3*60*60*1000;
+function readSaved(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');return v&&typeof v.t==='number'?v:null}catch(e){return null}}
+function writeSaved(){try{localStorage.setItem(KEY,JSON.stringify({t:last,i:cur,lang}))}catch(e){}}
+function saveLang(){try{const v=readSaved()||{t:0,i:-1};v.lang=lang;localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+const locked=()=>last&&Date.now()-last<GAP;
+function hm(ms){const m=Math.ceil(ms/60000),h=Math.floor(m/60),r=m%60,t=T[lang];return (h?h+' '+t.h:'')+(h&&r?' ':'')+(r||!h?r+' '+t.m:'')}
+function status(){
+  const t=T[lang],d=$('deck'),hint=$('hint'),tx=$('hintText');
+  if(locked()){
+    const left=GAP-(Date.now()-last),at=new Date(last+GAP);
+    tx.innerHTML='';tx.append(t.wait+' '+hm(left),document.createElement('br'),t.back+' '+at.toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit'}));
+    d.disabled=true;d.classList.add('off');hint.className='hint wait';
+    clearTimeout(timer);timer=setTimeout(status,30000);
+  }else{
+    tx.textContent=t.hint;d.disabled=false;d.classList.remove('off');hint.className='hint tap';
+  }
+  hint.parentNode.insertBefore(hint,locked()?d:null);
+}
+function setLang(l){
+  lang=l;const t=T[l];document.documentElement.lang=l;
+  document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  $('deck').setAttribute('aria-label',t.deck);
+  if(cur<0){$('card').textContent=t.empty}else render(false);
+  status();
+}
+function next(){
+  if(locked())return status();
+  const n=T.ru.cards.length;let i;do{i=Math.floor(Math.random()*n)}while(n>1&&i===cur);
+  cur=i;last=Date.now();writeSaved();render(true);status();
+}
+function render(anim){
+  const t=T[lang],c=$('card'),slot=$('slot');
+  slot.className='slot';document.body.classList.add('is-drawn');
+  c.className='card';c.innerHTML='';
+  const face=document.createElement('div');face.className='face';face.style.backgroundImage=`url(${IMG(cur)})`;
+  const p=document.createElement('p');p.textContent=t.cards[cur];face.append(p);
+  const back=document.createElement('div');back.className='backside';
+  c.append(face,back);c.setAttribute('role','img');c.setAttribute('aria-label',t.cards[cur]);
+  if(anim){void c.offsetWidth;c.classList.add('show');setTimeout(()=>slot.scrollIntoView({behavior:'smooth',block:'nearest'}),300)}
+}
+document.querySelectorAll('#langs button').forEach(b=>b.addEventListener('click',()=>{setLang(b.dataset.l);saveLang()}));
+$('deck').addEventListener('click',next);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)status()});
+[...Array(NIMG).keys(),'b'].forEach(i=>{const im=new Image();im.src=i==='b'?'assets/back.webp':IMG(i)});
+window.claude?.hot?.snapshot?.(()=>({lang}));
+const start=d=>{
+  if(location.hash==='#reset'){try{localStorage.removeItem(KEY)}catch(e){}}
+  const sv=readSaved();
+  const nav=(navigator.language||'ru').slice(0,2);
+  let l=(d&&T[d.lang]&&d.lang)||(sv&&T[sv.lang]&&sv.lang)||(T[nav]?nav:'en');
+  if(sv&&Date.now()-sv.t<GAP&&sv.i>=0&&sv.i<T.ru.cards.length){last=sv.t;cur=sv.i}
+  setLang(l);
+};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
