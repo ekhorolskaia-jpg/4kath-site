@@ -100,7 +100,7 @@ const T={
 };
 const $=id=>document.getElementById(id);
 $('deck').innerHTML=Array.from({length:7},(_,i)=>`<span class="layer" style="--i:${7-i}"></span>`).join('')+'<span class="top"></span>';
-const NIMG=15,IMG=i=>`assets/cards/${String(i%NIMG+1).padStart(2,'0')}.webp`;
+const NIMG=20,IMG=i=>`assets/cards/${String(i%NIMG+1).padStart(2,'0')}.webp`;
 let lang='ru',cur=-1,last=0,timer=null;
 const KEY='support-cards-v1',GAP=3*60*60*1000;
 function readSaved(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');return v&&typeof v.t==='number'?v:null}catch(e){return null}}
